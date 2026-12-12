@@ -1,0 +1,703 @@
+// Variables - Tonos para Celeste (Rosa/Fucsia)
+$pink-bg: #f472b6;
+$pink-oscuro: #be185d;
+$cake-white: #fcfcfc;
+$flame-color: #ffb347;
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: #0a0a0a;
+    font-family: 'Georgia', serif;
+    color: #fff;
+    overflow: hidden;
+}
+
+/* --- LUZ AMBIENTAL CÁLIDA EN LAS ESQUINAS --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 0% 100%, rgba(244, 114, 182, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 100% 100%, rgba(244, 114, 182, 0.3) 0%, transparent 40%),
+        radial-gradient(circle at 0% 0%, rgba(190, 24, 93, 0.2) 0%, transparent 40%),
+        radial-gradient(circle at 100% 0%, rgba(190, 24, 93, 0.2) 0%, transparent 40%);
+}
+
+/* --- SISTEMA DE PANTALLAS --- */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease-in-out, visibility 1.5s;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* --- PANTALLA 1 --- */
+.intro-container {
+    max-width: 600px;
+    text-align: center;
+    padding: 2rem;
+}
+
+.typewriter {
+    font-size: 1.8rem;
+    line-height: 1.5;
+    color: #e0e0e0;
+    min-height: 120px;
+    white-space: pre-wrap;
+}
+
+.hidden-btn {
+    opacity: 0;
+    pointer-events: none;
+    margin-top: 2rem;
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.5s ease;
+
+    &.show {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    &:hover {
+        background-color: #fff;
+        color: #000;
+    }
+}
+
+/* --- PANTALLA 2: PASTEL --- */
+.light-glow {
+    position: absolute;
+    bottom: -100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.6) 0%, rgba(244, 114, 182, 0) 70%);
+    border-radius: 50%;
+    transition: bottom 2s ease-out, opacity 2s;
+    opacity: 0;
+
+    &.active {
+        bottom: 45%;
+        opacity: 1;
+    }
+}
+
+.surprise-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 10;
+}
+
+.cake-wrapper {
+    opacity: 0;
+    transform: scale(0.3) translateY(100px);
+    transition: all 2s cubic-bezier(0.25, 1, 0.5, 1);
+    margin-bottom: 30px;
+
+    &.active {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.cake {
+    position: relative;
+    width: 340px;
+    height: 280px;
+}
+
+.layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+.chocolate-drip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background-color: #4a2511;
+    border-radius: 15px 15px 0 0;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 40%, 95% 100%, 90% 40%, 85% 90%, 80% 40%, 75% 100%, 70% 40%, 65% 80%, 60% 40%, 55% 100%, 50% 40%, 45% 90%, 40% 40%, 35% 100%, 30% 40%, 25% 80%, 20% 40%, 15% 100%, 10% 40%, 5% 90%, 0% 40%);
+    z-index: 2;
+}
+
+.bottom-layer {
+    bottom: 20px;
+    width: 300px;
+    height: 80px;
+    background-color: $pink-oscuro;
+    z-index: 1;
+    background-image: radial-gradient(circle, #fff 3px, transparent 4px);
+    background-size: 40px 40px;
+    background-position: 10px 30px;
+}
+
+.middle-layer {
+    bottom: 95px;
+    width: 220px;
+    height: 70px;
+    background-color: $pink-bg;
+    z-index: 2;
+}
+
+.top-layer {
+    bottom: 160px;
+    width: 150px;
+    height: 60px;
+    background-color: #fbcfe8;
+    z-index: 3;
+}
+
+.plate {
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 360px;
+    height: 20px;
+    background-color: #bdc3c7;
+    border-radius: 50%;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+.candles {
+    position: absolute;
+    bottom: 210px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    z-index: 10;
+}
+
+.candle {
+    width: 10px;
+    height: 40px;
+    background: repeating-linear-gradient(45deg, #fff, #fff 4px, $pink-oscuro 4px, $pink-oscuro 8px);
+    border-radius: 3px;
+    position: relative;
+
+    &::after {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 6px;
+        background-color: #333;
+    }
+}
+
+.flame {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 22px;
+    background: radial-gradient(ellipse at bottom, #fff 0%, $flame-color 40%, #ff4500 100%);
+    border-radius: 50% 50% 20% 20%;
+    box-shadow: 0 0 15px rgba(255, 179, 71, 0.8);
+    animation: flicker 0.6s infinite alternate;
+    z-index: 5;
+}
+
+@keyframes flicker {
+    0% {
+        transform: translateX(-50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-50%) scale(1.1);
+        opacity: 0.8;
+    }
+}
+
+.birthday-text {
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1.5s ease;
+    margin-top: 30px;
+
+    &.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: $pink-bg;
+}
+
+.name {
+    font-size: 1.2rem;
+    font-style: italic;
+    margin-bottom: 1rem;
+    color: #fff;
+}
+
+.message {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    color: #e0e0e0;
+}
+
+#confetti-btn {
+    background-color: $pink-bg;
+    color: #000;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+#bg-music {
+    display: none;
+}
+
+/* --- PANTALLA 3: LA CARTA --- */
+.letter-container {
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 1.5s ease;
+    max-width: 600px;
+
+    &.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-title {
+    color: $pink-bg;
+    font-size: 1.8rem;
+    margin-bottom: 2rem;
+    font-style: italic;
+}
+
+.letter-content {
+    display: none;
+    background-color: #fff;
+    color: #333;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: left;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+    border-left: 10px solid $pink-bg;
+    animation: slideUp 1s ease forwards;
+    max-height: 60vh;
+    overflow-y: auto;
+    width: 90%;
+    margin: 0 auto;
+
+    h2 {
+        color: $pink-bg;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #555;
+        margin-bottom: 1rem;
+    }
+
+    .signature {
+        font-family: 'Brush Script MT', cursive;
+        font-size: 1.8rem;
+        color: #333;
+        text-align: right;
+        margin-top: 30px;
+    }
+}
+
+@keyframes slideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.letter-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.letter-content::-webkit-scrollbar-thumb {
+    background: $pink-bg;
+    border-radius: 10px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.button-group .hidden-btn {
+    margin-top: 0;
+    padding: 10px 20px;
+}
+
+.mt-2 {
+    margin-top: 20px;
+}
+
+.letter-content.closing {
+    animation: foldAway 0.8s ease-in forwards;
+}
+
+@keyframes foldAway {
+    0% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(0.8) translateY(-50px);
+        visibility: hidden;
+    }
+}
+
+/* --- PANTALLA 4: TROZO DE PASTEL --- */
+#screen-4 {
+    background-color: #0a0a0a;
+    z-index: 100;
+}
+
+.cut-cake-container {
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: all 1s ease;
+
+    &.active {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.cut-title {
+    color: $pink-bg;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+}
+
+.slice-svg-wrapper {
+    width: 350px;
+    height: 350px;
+    margin: 0 auto 30px;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        animation: floatSlice 3s ease-in-out infinite;
+    }
+}
+
+@keyframes floatSlice {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+/* --- PANTALLA 5: LA FOTO --- */
+#screen-5 {
+    background-color: #0a0a0a;
+    z-index: 100;
+}
+
+.photo-container {
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.5s ease;
+    max-width: 600px;
+
+    &.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.photo-title {
+    color: $pink-bg;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
+}
+
+.photo-frame {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    border: 6px solid $pink-oscuro;
+    padding: 5px;
+    background-color: #fff;
+    box-shadow: 0 0 30px rgba(244, 114, 182, 0.6);
+    overflow: hidden;
+    animation: floatFrame 4s ease-in-out infinite;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+}
+
+@keyframes floatFrame {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.photo-message {
+    font-size: 1.2rem;
+    color: #e0e0e0;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    padding: 0 15px;
+}
+
+#btn-restart-final {
+    display: block;
+    margin: 0 auto;
+}
+
+/* --- TEXTOS DE AYUDA --- */
+.hint-text {
+    font-size: 0.9rem;
+    color: rgba(244, 114, 182, 0.8);
+    font-style: italic;
+    margin-top: 1.5rem;
+    animation: pulseHint 2s infinite;
+}
+
+@keyframes pulseHint {
+    0% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.6;
+    }
+}
+
+/* --- LLUVIA DE CORAZONES --- */
+#hearts-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    top: -10%;
+    color: $pink-bg;
+    font-size: 1.5rem;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* --- DESTELLO --- */
+#flash-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: white;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 9999;
+    transition: opacity 0.15s ease-out;
+}
+
+#flash-overlay.flash {
+    opacity: 0.8;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 600px) {
+    .cake-wrapper {
+        transform: scale(0.85) translateY(100px);
+
+        &.active {
+            transform: scale(0.85) translateY(0);
+        }
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .typewriter {
+        font-size: 1.4rem;
+        padding: 0 15px;
+    }
+
+    .light-glow {
+        width: 300px;
+        height: 300px;
+    }
+
+    .letter-container {
+        padding: 1rem;
+        width: 95%;
+    }
+
+    .letter-content {
+        padding: 20px;
+        max-height: 50vh;
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+    }
+
+    .button-group {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 15px;
+        width: 100%;
+
+        .hidden-btn {
+            width: 100%;
+            padding: 12px;
+            margin-top: 0;
+        }
+    }
+
+    .photo-title {
+        font-size: 1.8rem;
+    }
+
+    .photo-frame {
+        width: 200px;
+        height: 200px;
+    }
+
+    .photo-message {
+        font-size: 1rem;
+    }
+
+    .cut-title {
+        font-size: 1.5rem;
+    }
+
+    .slice-svg-wrapper {
+        width: 250px;
+        height: 250px;
+    }
+}
